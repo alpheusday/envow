@@ -56,8 +56,8 @@ importers:
         specifier: ^2.6.10
         version: 2.6.10
       '@types/node':
-        specifier: ^26.6.11
-        version: 26.6.11
+        specifier: ^26.6.12
+        version: 26.6.12
       tsdown:
         specifier: ~0.23.9
         version: 0.23.9(typescript@7.0.2)
@@ -88,10 +88,10 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@26.6.11))
+        version: 6.3.1(vite@8.4.2(@types/node@26.6.12))
       vite:
         specifier: catalog:example
-        version: 8.4.2(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.12)
 
   examples/next:
     dependencies:
@@ -100,7 +100,7 @@ importers:
         version: link:../../package
       next:
         specifier: catalog:example
-        version: 16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.1(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: catalog:example
         version: 19.3.1
@@ -125,7 +125,7 @@ importers:
     dependencies:
       '@srvkit/vite':
         specifier: ~0.3.0
-        version: 0.3.0(@types/node@26.6.11)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11))
+        version: 0.3.0(@types/node@26.6.12)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12))
       envow:
         specifier: workspace:*
         version: link:../../package
@@ -138,7 +138,7 @@ importers:
     devDependencies:
       vite:
         specifier: catalog:example
-        version: 8.4.2(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.12)
 
   package:
     dependencies:
@@ -175,14 +175,14 @@ importers:
         version: 1.4.0(typescript@7.0.2)
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11))
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12))
       zod:
         specifier: catalog:dev
         version: 4.4.0
     devDependencies:
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@26.6.11)
+        version: 8.4.2(@types/node@26.6.12)
 
 packages:
 
@@ -721,8 +721,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/node@26.6.11':
-    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -1745,13 +1745,13 @@ snapshots:
       srvx: 0.12.4
       ts-vista: 0.2.3
 
-  '@srvkit/vite@0.3.0(@types/node@26.6.11)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.11))':
+  '@srvkit/vite@0.3.0(@types/node@26.6.12)(rolldown@1.4.0)(vite@8.4.2(@types/node@26.6.12))':
     dependencies:
       '@srvkit/common': 0.3.0
-      rolldown-plugin-copy: 0.2.0(@types/node@26.6.11)(rolldown@1.4.0)
+      rolldown-plugin-copy: 0.2.0(@types/node@26.6.12)(rolldown@1.4.0)
     optionalDependencies:
       rolldown: 1.4.0
-      vite: 8.4.2(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@types/node'
 
@@ -1768,7 +1768,7 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/node@26.6.11':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
@@ -1840,19 +1840,19 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@26.6.11))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@26.6.12))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.2(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.12)
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.11))':
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.12))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.2(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.12)
 
   '@vitest/spy@5.1.2': {}
 
@@ -1995,7 +1995,7 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  next@16.5.1(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.1(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.1
       '@next/safe-image-optimization': 0.0.5
@@ -2015,7 +2015,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.5.1
       '@next/swc-win32-arm64-msvc': 16.5.1
       '@next/swc-win32-x64-msvc': 16.5.1
-      sharp: 0.35.6(@types/node@26.6.11)
+      sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@babel/core'
       - '@next/safe-image-optimization-wasm32'
@@ -2051,14 +2051,14 @@ snapshots:
 
   resolve-pkg-maps@1.0.0: {}
 
-  rolldown-plugin-copy@0.2.0(@types/node@26.6.11)(rolldown@1.4.0):
+  rolldown-plugin-copy@0.2.0(@types/node@26.6.12)(rolldown@1.4.0):
     dependencies:
       consola: 3.4.2
       es-toolkit: 1.49.0
       tinyglobby: 0.2.17
       ts-vista: 0.2.3
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       rolldown: 1.4.0
 
   rolldown-plugin-dts@0.30.5(rolldown@1.4.0)(typescript@7.0.2):
@@ -2101,7 +2101,7 @@ snapshots:
   semver@7.8.6:
     optional: true
 
-  sharp@0.35.6(@types/node@26.6.11):
+  sharp@0.35.6(@types/node@26.6.12):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -2132,7 +2132,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
     optional: true
 
   source-map-js@1.2.4: {}
@@ -2226,7 +2226,7 @@ snapshots:
 
   verkit@0.5.0: {}
 
-  vite@8.4.2(@types/node@26.6.11):
+  vite@8.4.2(@types/node@26.6.12):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -2234,14 +2234,14 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
 
-  vitest@5.1.2(@types/node@26.6.11)(vite@8.4.2(@types/node@26.6.11)):
+  vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.11))
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.12))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -2252,10 +2252,10 @@ snapshots:
       tinybench: 6.2.4
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@26.6.11)
+      vite: 8.4.2(@types/node@26.6.12)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
     transitivePeerDependencies:
       - msw
 
