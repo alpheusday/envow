@@ -3,8 +3,8 @@
     "type": "module",
     "dependencies": {
         "@standard-schema/spec": "catalog:dep",
-        "envow": "workspace:*",
         "arktype": "catalog:dev",
+        "envow": "workspace:*",
         "valibot": "catalog:dev",
         "vitest": "^5.1.2",
         "zod": "catalog:dev"

@@ -3,25 +3,31 @@
     "version": "0.1.1",
     "description": "A vow-driven env validation library",
     "keywords": [
-        "envow",
         "env",
-        "ts",
-        "typescript",
+        "envow",
+        "javascript",
         "js",
-        "javascript"
+        "ts",
+        "typescript"
     ],
     "homepage": "https://github.com/alpheusday/envow",
     "bugs": "https://github.com/alpheusday/envow/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/alpheusday/envow.git",
-        "directory": "package"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/alpheusday/envow.git",
+        "directory": "package"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
@@ -35,12 +41,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/index.js",
-    "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@standard-schema/spec": "catalog:dep",
         "ts-vista": "~0.2.3"

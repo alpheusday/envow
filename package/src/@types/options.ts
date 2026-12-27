@@ -16,7 +16,8 @@ type Target = "client" | "server";
  *
  * By default:
  *
- * - `client` - `typeof window !== "undefined" && typeof window.document !== "undefined"`
+ * - `client` - `typeof window !== "undefined" && typeof window.document !==
+ *   "undefined"`
  * - `server` - `typeof window === "undefined"`
  */
 type Conditions = {
@@ -68,11 +69,10 @@ type CompleteOptions<
     /**
      * Extensions to be merged.
      *
-     * Each extension contributes a `define` dictionary that is merged in
-     * array order before validation; the user's `define` wins on key
-     * collision. The parent call resolves `runtimeEnv` once and validates
-     * all keys in a single pass — extension code never touches the runtime
-     * environment.
+     * Each extension contributes a `define` dictionary that is merged in array
+     * order before validation; the user's `define` wins on key collision. The
+     * parent call resolves `runtimeEnv` once and validates all keys in a single
+     * pass — extension code never touches the runtime environment.
      */
     extends: Ext;
 
@@ -146,11 +146,11 @@ type EnvOutput<
     Ext extends readonly Extension<StandardSchemaDictionary>[] = readonly [],
 > = Readonly<MergedEnvOutput<Define, Ext>>;
 
+export type { MergedEnvOutput } from "#/@types/extension";
 export type {
     CompleteOptions,
     Conditions,
     EnvOutput,
-    MergedEnvOutput,
     OnInvalidAccessContext,
     OnInvalidAccessContextTarget,
     Options,

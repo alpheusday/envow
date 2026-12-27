@@ -6,7 +6,8 @@ import { mockedDefaultEnv } from "#/__fixtures__/env";
 import { schemas } from "#/__fixtures__/schemas";
 import { buildEnvTests } from "#/helpers/build-env-tests";
 
-vi.mock("cloudflare:workers", () => ({
+// @ts-expect-error -- The `cloudflare:workers` module has no local type declaration.
+vi.mock(import("cloudflare:workers"), () => ({
     env: {
         ...mockedDefaultEnv,
     },

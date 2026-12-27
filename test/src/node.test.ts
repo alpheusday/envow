@@ -4,11 +4,7 @@ import { mockedDefaultEnv } from "#/__fixtures__/env";
 import { schemas } from "#/__fixtures__/schemas";
 import { buildEnvTests } from "#/helpers/build-env-tests";
 
-const ENV_KEYS = [
-    "_TEST_VERSION",
-    "_TEST_PORT",
-    "_TEST_MODE",
-] as const;
+const ENV_KEYS = ["_TEST_VERSION", "_TEST_PORT", "_TEST_MODE"] as const;
 
 buildEnvTests({
     runtime: "node",

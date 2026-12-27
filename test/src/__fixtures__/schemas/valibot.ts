@@ -12,20 +12,23 @@ import {
 } from "valibot";
 
 function str(options?: StrOptions): StandardSchemaV1<string, string> {
-    if (options?.min !== undefined && options.max !== undefined) {
+    if (
+        typeof options?.min !== "undefined" &&
+        typeof options.max !== "undefined"
+    ) {
         return vPipe(
             vString(),
             vMinLength(options.min),
             vMaxLength(options.max),
         ) as StandardSchemaV1<string, string>;
     }
-    if (options?.min !== undefined) {
+    if (typeof options?.min !== "undefined") {
         return vPipe(vString(), vMinLength(options.min)) as StandardSchemaV1<
             string,
             string
         >;
     }
-    if (options?.max !== undefined) {
+    if (typeof options?.max !== "undefined") {
         return vPipe(vString(), vMaxLength(options.max)) as StandardSchemaV1<
             string,
             string

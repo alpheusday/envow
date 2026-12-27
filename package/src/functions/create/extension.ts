@@ -4,8 +4,8 @@ import type { Extension, MergedExtensionDefine } from "#/@types/extension";
 import type { StandardSchemaDictionary } from "#/@types/standard";
 
 /**
- * Recursively merge the `define` dictionaries of a tuple of extensions in
- * array order, then apply `ownDefine` last so the outer extension wins on key
+ * Recursively merge the `define` dictionaries of a tuple of extensions in array
+ * order, then apply `ownDefine` last so the outer extension wins on key
  * collision.
  */
 const flattenDefines = (
@@ -23,13 +23,9 @@ const flattenDefines = (
         if (extension.extends) {
             Object.assign(
                 merged,
-                flattenDefines(
-                    extension.extends,
-                    extension.define ?? {},
-                    visited,
-                ),
+                flattenDefines(extension.extends, extension.define, visited),
             );
-        } else if (extension.define) {
+        } else {
             Object.assign(merged, extension.define);
         }
     }
@@ -39,18 +35,26 @@ const flattenDefines = (
     return merged as StandardSchemaDictionary;
 };
 
-/** The complete options for an extension. */
+/**
+ * The complete options for an extension.
+ */
 type CompleteExtensionOptions<
     Define extends StandardSchemaDictionary,
     Ext extends readonly Extension<StandardSchemaDictionary>[],
 > = {
-    /** Inner extensions to merge. */
+    /**
+     * Inner extensions to merge.
+     */
     extends: Ext;
-    /** The env variable definitions. */
+    /**
+     * The env variable definitions.
+     */
     define: Define;
 };
 
-/** Extension options with `extends`. */
+/**
+ * Extension options with `extends`.
+ */
 type ExtensionOptions<
     Define extends StandardSchemaDictionary,
     Ext extends readonly Extension<StandardSchemaDictionary>[],
@@ -66,8 +70,8 @@ type ExtensionOptions<
  */
 type FlattenedExtension<
     Define extends StandardSchemaDictionary,
-    Ext extends
-        readonly Extension<StandardSchemaDictionary>[] = readonly never[],
+    Ext extends readonly Extension<StandardSchemaDictionary>[] =
+        readonly never[],
 > = {
     define: MergedExtensionDefine<Define, Ext>;
 };
@@ -76,8 +80,8 @@ type FlattenedExtension<
  * Create an extension that can be passed to `createEnv` via the `extends`
  * option.
  *
- * Nested `define`s are flattened in array order.
- * The outer `define` wins on key collision.
+ * Nested `define`s are flattened in array order. The outer `define` wins on key
+ * collision.
  *
  * ### Example
  *
@@ -98,9 +102,7 @@ type FlattenedExtension<
  * const env = createEnv({
  *     target: "server",
  *     runtimeEnv: process.env,
- *     extends: [
- *          withPort,
- *     ],
+ *     extends: [withPort],
  *     define: {
  *         API_URL: z.string().url(),
  *     },
@@ -109,8 +111,8 @@ type FlattenedExtension<
  */
 function createExtension<
     const Define extends StandardSchemaDictionary,
-    const Ext extends
-        readonly Extension<StandardSchemaDictionary>[] = readonly never[],
+    const Ext extends readonly Extension<StandardSchemaDictionary>[] =
+        readonly never[],
 >(extension: ExtensionOptions<Define, Ext>): FlattenedExtension<Define, Ext>;
 
 function createExtension(
@@ -121,7 +123,7 @@ function createExtension(
           >
         | ExtensionOptions<StandardSchemaDictionary, readonly never[]>,
 ): FlattenedExtension<StandardSchemaDictionary> {
-    const ownDefine: StandardSchemaDictionary = extension.define ?? {};
+    const ownDefine: StandardSchemaDictionary = extension.define;
 
     const inner: readonly Extension<StandardSchemaDictionary>[] =
         extension.extends ?? [];
