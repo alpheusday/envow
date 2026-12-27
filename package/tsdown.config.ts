@@ -3,10 +3,7 @@ import { cjsPreset, dtsPreset, esmPreset } from "@apst/tsdown/presets";
 
 export default defineConfig(
     {
-        entry: [
-            "./src/index.ts",
-            "./src/presets/*.ts",
-        ],
+        entry: ["./src/index.ts", "./src/presets/*.ts"],
         platform: "node",
         unbundle: true,
     },

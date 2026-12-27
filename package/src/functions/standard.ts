@@ -8,7 +8,7 @@ function ensureSynchronous<T>(
     message: string,
 ): asserts value is T {
     if (value instanceof Promise) {
-        throw new Error(message);
+        throw new TypeError(message);
     }
 }
 
@@ -26,7 +26,7 @@ const parseWithDictionary = <Dict extends StandardSchemaDictionary>(
     for (const key in dictionary) {
         const schema = dictionary[key];
 
-        if (!schema) continue;
+        if (typeof schema === "undefined") continue;
 
         const propResult = schema["~standard"].validate(value[key]);
 
@@ -39,10 +39,7 @@ const parseWithDictionary = <Dict extends StandardSchemaDictionary>(
             for (const issue of propResult.issues) {
                 issues.push({
                     message: issue.message,
-                    path: [
-                        key,
-                        ...(issue.path ?? []),
-                    ],
+                    path: [key, ...(issue.path ?? [])],
                 });
             }
 

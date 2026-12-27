@@ -7,9 +7,11 @@ import { literal as zLiteral, number as zNumber, string as zString } from "zod";
 function str(options?: StrOptions): StandardSchemaV1<string, string> {
     const schema = zString();
     const withMin =
-        options?.min !== undefined ? schema.min(options.min) : schema;
+        typeof options?.min !== "undefined" ? schema.min(options.min) : schema;
     const withMax =
-        options?.max !== undefined ? withMin.max(options.max) : withMin;
+        typeof options?.max !== "undefined"
+            ? withMin.max(options.max)
+            : withMin;
     return withMax as StandardSchemaV1<string, string>;
 }
 

@@ -9,9 +9,7 @@ const env = createEnv({
         ...import.meta.env,
         NODE_ENV: process.env.NODE_ENV,
     },
-    extends: [
-        viteServer,
-    ],
+    extends: [viteServer],
     define: {
         VITE_PORT: z.coerce.number().default(3000),
         VITE_MESSAGE: z.string().min(1),

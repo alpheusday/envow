@@ -43,9 +43,7 @@ const viteServer: Extension<{
     DEV: StandardSchemaV1<boolean, boolean>;
     SSR: StandardSchemaV1<boolean, boolean>;
 }> = createExtension({
-    extends: [
-        viteClient,
-    ],
+    extends: [viteClient],
     define: {
         NODE_ENV: string(),
     },
@@ -70,11 +68,7 @@ const rsbuildClient: Extension<{
     SSR: StandardSchemaV1<boolean, boolean>;
 }> = createExtension({
     define: {
-        MODE: picklist([
-            "production",
-            "development",
-            "none",
-        ]),
+        MODE: picklist(["production", "development", "none"]),
         BASE_URL: string(),
         ASSET_PREFIX: string(),
         PROD: boolean(),
@@ -102,9 +96,7 @@ const rsbuildServer: Extension<{
     DEV: StandardSchemaV1<boolean, boolean>;
     SSR: StandardSchemaV1<boolean, boolean>;
 }> = createExtension({
-    extends: [
-        rsbuildClient,
-    ],
+    extends: [rsbuildClient],
     define: {
         NODE_ENV: string(),
     },

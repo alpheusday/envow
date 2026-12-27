@@ -15,13 +15,14 @@ import { createExtension } from "envow";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * The runtime entry module shape returned by {@link BuildEnvTestsOptions.loadEntry}.
+ * The runtime entry module shape returned by
+ * {@link BuildEnvTestsOptions.loadEntry}.
  */
 type EnvEntry = {
     createEnv: <
         Define extends StandardSchemaDictionary,
-        Ext extends
-            readonly Extension<StandardSchemaDictionary>[] = readonly [],
+        Ext extends readonly Extension<StandardSchemaDictionary>[] =
+            readonly [],
     >(
         options: Options<Define, Ext>,
     ) => EnvOutput<Define, Ext>;
@@ -93,8 +94,12 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
 
             it("calls onValidationError with issues when a required var is missing", (): void => {
                 const handler = vi.fn(
-                    (issues: readonly StandardSchemaV1.Issue[]): never => {
-                        throw new Error(`caught ${issues.length} issues`);
+                    (
+                        validationIssues: readonly StandardSchemaV1.Issue[],
+                    ): never => {
+                        throw new Error(
+                            `caught ${validationIssues.length} issues`,
+                        );
                     },
                 );
 
@@ -111,7 +116,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                     });
                 }).toThrow("caught 1 issues");
 
-                expect(handler).toHaveBeenCalledOnce();
+                expect(handler).toHaveBeenCalledTimes(1);
                 const issues = handler.mock.calls[0]?.[0];
                 expect(issues).toHaveLength(1);
                 expect(issues?.[0]?.path?.[0]).toBe("_TEST_VERSION");
@@ -133,8 +138,12 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
 
             it("treats empty strings as undefined when emptyStringAsUndefined is true", (): void => {
                 const handler = vi.fn(
-                    (issues: readonly StandardSchemaV1.Issue[]): never => {
-                        throw new Error(`caught ${issues.length} issues`);
+                    (
+                        validationIssues: readonly StandardSchemaV1.Issue[],
+                    ): never => {
+                        throw new Error(
+                            `caught ${validationIssues.length} issues`,
+                        );
                     },
                 );
 
@@ -207,8 +216,10 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
 
             it("collects issues from all failing keys", (): void => {
                 const handler = vi.fn(
-                    (issues: readonly StandardSchemaV1.Issue[]): never => {
-                        throw new Error(`${issues.length}`);
+                    (
+                        validationIssues: readonly StandardSchemaV1.Issue[],
+                    ): never => {
+                        throw new Error(`${validationIssues.length}`);
                     },
                 );
 
@@ -331,7 +342,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                     void env._TEST_VERSION;
                 }).toThrow(`var=_TEST_VERSION expected=${target}`);
 
-                expect(handler).toHaveBeenCalledOnce();
+                expect(handler).toHaveBeenCalledTimes(1);
                 expect(handler.mock.calls[0]?.[0]?.variable).toBe(
                     "_TEST_VERSION",
                 );
@@ -377,8 +388,9 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                 expect(env._TEST_VERSION).toBe("not-validated");
             });
 
-            if (target === "server") {
-                it("throws on access when a client target is used on a server runtime", (): void => {
+            it.runIf(target === "server")(
+                "throws on access when a client target is used on a server runtime",
+                (): void => {
                     const env = entry.createEnv({
                         target: "client",
                         runtimeEnv: {
@@ -392,9 +404,12 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                     expect((): void => {
                         void env._TEST_VERSION;
                     }).toThrow("Attempted to access");
-                });
+                },
+            );
 
-                it("throws on access when a client target is used on a server runtime even with a false server condition override", (): void => {
+            it.runIf(target === "server")(
+                "throws on access when a client target is used on a server runtime even with a false server condition override",
+                (): void => {
                     const env = entry.createEnv({
                         target: "client",
                         runtimeEnv: {
@@ -411,11 +426,12 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                     expect((): void => {
                         void env._TEST_VERSION;
                     }).toThrow("Attempted to access");
-                });
-            }
+                },
+            );
 
-            if (target === "client") {
-                it("allows a server target on a client runtime", (): void => {
+            it.runIf(target === "client")(
+                "allows a server target on a client runtime",
+                (): void => {
                     const env = entry.createEnv({
                         target: "server",
                         runtimeEnv: {
@@ -427,8 +443,8 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                     });
 
                     expect(env._TEST_VERSION).toBe("1.0.0");
-                });
-            }
+                },
+            );
 
             describe("extends", (): void => {
                 it("merges an extension's define and validates its keys", (): void => {
@@ -444,9 +460,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                             _TEST_VERSION: "1.0.0",
                             _TEST_MODE: "production",
                         },
-                        extends: [
-                            base,
-                        ],
+                        extends: [base],
                         define: {
                             _TEST_VERSION: str(),
                         },
@@ -468,9 +482,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                         runtimeEnv: {
                             _TEST_VERSION: "1.0.0",
                         },
-                        extends: [
-                            base,
-                        ],
+                        extends: [base],
                         define: {
                             _TEST_VERSION: str(),
                         },
@@ -496,10 +508,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                         runtimeEnv: {
                             _TEST_MODE: "b",
                         },
-                        extends: [
-                            a,
-                            b,
-                        ],
+                        extends: [a, b],
                         define: {},
                     });
 
@@ -508,8 +517,10 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
 
                 it("reports issues for missing extension keys", (): void => {
                     const handler = vi.fn(
-                        (issues: readonly StandardSchemaV1.Issue[]): never => {
-                            throw new Error(`${issues.length}`);
+                        (
+                            validationIssues: readonly StandardSchemaV1.Issue[],
+                        ): never => {
+                            throw new Error(`${validationIssues.length}`);
                         },
                     );
 
@@ -523,9 +534,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                         entry.createEnv({
                             target,
                             runtimeEnv: {},
-                            extends: [
-                                base,
-                            ],
+                            extends: [base],
                             define: {},
                             onValidationError: handler,
                         });
@@ -548,9 +557,7 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                             _TEST_MODE: "not-validated",
                         },
                         skipValidation: true,
-                        extends: [
-                            base,
-                        ],
+                        extends: [base],
                         define: {},
                     });
 

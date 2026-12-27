@@ -177,9 +177,7 @@ describe("extensions", (): void => {
                         [c.target]: true,
                     },
                     runtimeEnv: c.runtimeEnv,
-                    extends: [
-                        c.preset,
-                    ],
+                    extends: [c.preset],
                     define: {},
                 });
 
@@ -190,8 +188,12 @@ describe("extensions", (): void => {
 
             it("calls onValidationError with the missing key in the issues path", (): void => {
                 const handler = vi.fn(
-                    (issues: readonly StandardSchemaV1.Issue[]): never => {
-                        throw new Error(`caught ${issues.length} issues`);
+                    (
+                        validationIssues: readonly StandardSchemaV1.Issue[],
+                    ): never => {
+                        throw new Error(
+                            `caught ${validationIssues.length} issues`,
+                        );
                     },
                 );
 
@@ -210,9 +212,7 @@ describe("extensions", (): void => {
                             [c.target]: true,
                         },
                         runtimeEnv,
-                        extends: [
-                            c.preset,
-                        ],
+                        extends: [c.preset],
                         define: {},
                         onValidationError: handler,
                     });
@@ -228,8 +228,12 @@ describe("extensions", (): void => {
                 if (c.name.includes("vite")) return;
 
                 const handler = vi.fn(
-                    (issues: readonly StandardSchemaV1.Issue[]): never => {
-                        throw new Error(`caught ${issues.length} issues`);
+                    (
+                        validationIssues: readonly StandardSchemaV1.Issue[],
+                    ): never => {
+                        throw new Error(
+                            `caught ${validationIssues.length} issues`,
+                        );
                     },
                 );
 
@@ -248,9 +252,7 @@ describe("extensions", (): void => {
                             [c.target]: true,
                         },
                         runtimeEnv,
-                        extends: [
-                            c.preset,
-                        ],
+                        extends: [c.preset],
                         define: {},
                         onValidationError: handler,
                     });
@@ -266,26 +268,19 @@ describe("extensions", (): void => {
 describe("nested extends", (): void => {
     const base = createExtension({
         define: {
-            NODE_ENV: z.enum([
-                "development",
-                "production",
-            ]),
+            NODE_ENV: z.enum(["development", "production"]),
         },
     });
 
     const mid = createExtension({
-        extends: [
-            base,
-        ],
+        extends: [base],
         define: {
             PORT: z.number(),
         },
     });
 
     const leaf = createExtension({
-        extends: [
-            mid,
-        ],
+        extends: [mid],
         define: {
             API_URL: z.string().url(),
         },
@@ -302,9 +297,7 @@ describe("nested extends", (): void => {
                 PORT: 3000,
                 API_URL: "https://example.com",
             },
-            extends: [
-                leaf,
-            ],
+            extends: [leaf],
             define: {},
         });
 
@@ -315,8 +308,8 @@ describe("nested extends", (): void => {
 
     it("surfaces a missing key from a deep level in onValidationError", (): void => {
         const handler = vi.fn(
-            (issues: readonly StandardSchemaV1.Issue[]): never => {
-                throw new Error(`caught ${issues.length} issues`);
+            (validationIssues: readonly StandardSchemaV1.Issue[]): never => {
+                throw new Error(`caught ${validationIssues.length} issues`);
             },
         );
 
@@ -330,9 +323,7 @@ describe("nested extends", (): void => {
                     NODE_ENV: "production",
                     PORT: 3000,
                 },
-                extends: [
-                    leaf,
-                ],
+                extends: [leaf],
                 define: {},
                 onValidationError: handler,
             });
@@ -351,15 +342,9 @@ describe("nested extends", (): void => {
         });
 
         const outer = createExtension({
-            extends: [
-                inner,
-            ],
+            extends: [inner],
             define: {
-                MODE: z.enum([
-                    "production",
-                    "development",
-                    "none",
-                ]),
+                MODE: z.enum(["production", "development", "none"]),
             },
         });
 
@@ -371,17 +356,15 @@ describe("nested extends", (): void => {
             runtimeEnv: {
                 MODE: "none",
             },
-            extends: [
-                outer,
-            ],
+            extends: [outer],
             define: {},
         });
 
         expect(env.MODE).toBe("none");
 
         const handler = vi.fn(
-            (issues: readonly StandardSchemaV1.Issue[]): never => {
-                throw new Error(`caught ${issues.length} issues`);
+            (validationIssues: readonly StandardSchemaV1.Issue[]): never => {
+                throw new Error(`caught ${validationIssues.length} issues`);
             },
         );
 
@@ -394,9 +377,7 @@ describe("nested extends", (): void => {
                 runtimeEnv: {
                     MODE: "staging",
                 },
-                extends: [
-                    outer,
-                ],
+                extends: [outer],
                 define: {},
                 onValidationError: handler,
             });
@@ -408,16 +389,12 @@ describe("nested extends", (): void => {
 
     it("flattens a chain of nested extends into a single merged define", (): void => {
         expect(leaf.define).toMatchObject({
-            NODE_ENV: expect.any(Object),
-            PORT: expect.any(Object),
-            API_URL: expect.any(Object),
+            NODE_ENV: expect.any(Object) as unknown,
+            PORT: expect.any(Object) as unknown,
+            API_URL: expect.any(Object) as unknown,
         });
-        expect(Object.keys(leaf.define).sort()).toEqual(
-            [
-                "API_URL",
-                "NODE_ENV",
-                "PORT",
-            ].sort(),
+        expect(Object.keys(leaf.define).toSorted()).toEqual(
+            ["API_URL", "NODE_ENV", "PORT"].toSorted(),
         );
     });
 });

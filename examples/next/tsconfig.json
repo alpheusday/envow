@@ -1,30 +1,18 @@
 {
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
-        "lib": [
-            "DOM",
-            "DOM.Iterable"
-        ],
+        "lib": ["DOM", "DOM.Iterable"],
         "noEmit": true,
         "incremental": true,
-        "types": [
-            "next",
-            "node"
-        ],
+        "types": ["next", "node"],
         "plugins": [
             {
                 "name": "next"
             }
         ],
         "paths": {
-            "#/*": [
-                "./src/*"
-            ]
+            "#/*": ["./src/*"]
         }
     },
-    "include": [
-        "./src/**/*",
-        "./next-env.d.ts",
-        "./next.config.ts"
-    ]
+    "include": ["./src/**/*", "./next-env.d.ts", "./next.config.ts"]
 }

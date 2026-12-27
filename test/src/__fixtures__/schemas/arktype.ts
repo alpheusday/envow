@@ -6,10 +6,10 @@ import { type as arkType } from "arktype";
 
 function str(options?: StrOptions): StandardSchemaV1<string, string> {
     let schema = arkType.string;
-    if (options?.min !== undefined) {
+    if (typeof options?.min !== "undefined") {
         schema = schema.atLeastLength(options.min);
     }
-    if (options?.max !== undefined) {
+    if (typeof options?.max !== "undefined") {
         schema = schema.atMostLength(options.max);
     }
     return schema as StandardSchemaV1<string, string>;

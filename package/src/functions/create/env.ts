@@ -131,8 +131,8 @@ const toReadOnlyProxy = <T extends Record<string, unknown>>({
 
 const createEnv = <
     Define extends StandardSchemaDictionary,
-    const Ext extends
-        readonly Extension<StandardSchemaDictionary>[] = readonly [],
+    const Ext extends readonly Extension<StandardSchemaDictionary>[] =
+        readonly [],
 >(
     options: Options<Define, Ext>,
 ): EnvOutput<Define, Ext> => {
@@ -179,9 +179,7 @@ const createEnv = <
         const merged: Record<string, unknown> = {};
 
         for (const extension of extensions) {
-            if (extension.define) {
-                Object.assign(merged, extension.define);
-            }
+            Object.assign(merged, extension.define);
         }
 
         Object.assign(merged, options.define);

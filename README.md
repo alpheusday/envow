@@ -55,34 +55,23 @@ import { z } from "zod";
 
 const base = createExtension({
     define: {
-        NODE_ENV: z.enum([
-            "development",
-            "test",
-            "production",
-        ]),
-        LOG_LEVEL: z.enum([
-            "debug",
-            "info",
-            "warn",
-            "error",
-        ]).default("info"),
+        NODE_ENV: z.enum(["development", "test", "production"]),
+        LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
     },
 });
 
 const env = createEnv({
     target: "server",
     runtimeEnv: process.env,
-    extends: [
-        base,
-    ],
+    extends: [base],
     define: {
         PORT: z.number(),
     },
 });
 
-env.NODE_ENV;  // "development" | "test" | "production"
+env.NODE_ENV; // "development" | "test" | "production"
 env.LOG_LEVEL; // "debug" | "info" | "warn" | "error"
-env.PORT;      // number
+env.PORT; // number
 ```
 
 Extension `define` dictionaries are merged in array order; the user's `define` wins on key collision.
