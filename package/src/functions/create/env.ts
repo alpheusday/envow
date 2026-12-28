@@ -139,12 +139,8 @@ const createEnv = <
     const extensions: readonly Extension<StandardSchemaDictionary>[] =
         options.extends ?? [];
 
-    const runtimeEnv: RuntimeEnv = options.runtimeEnv;
-
-    const normalized: RuntimeEnv = normalizeRuntimeEnv(
-        runtimeEnv,
-        options.emptyStringAsUndefined ?? true,
-    );
+    const emptyStringAsUndefined: boolean =
+        options.emptyStringAsUndefined ?? true;
 
     const onInvalidAccess = options.onInvalidAccess ?? onInvalidAccessDefault;
 
@@ -161,6 +157,11 @@ const createEnv = <
     };
 
     if (options.skipValidation ?? false) {
+        const normalized: RuntimeEnv = normalizeRuntimeEnv(
+            options.runtimeEnv,
+            emptyStringAsUndefined,
+        );
+
         return toReadOnlyProxy({
             value: normalized,
             onInvalidAccess,
@@ -187,7 +188,11 @@ const createEnv = <
         define = merged as StandardSchemaDictionary;
     }
 
-    const parsed = parseWithDictionary(define, normalized);
+    const parsed = parseWithDictionary(
+        define,
+        options.runtimeEnv,
+        emptyStringAsUndefined,
+    );
 
     const onValidationError =
         options.onValidationError ?? onValidationErrorDefault;
