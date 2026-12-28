@@ -177,6 +177,40 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                 expect(env._TEST_VERSION).toBe("");
             });
 
+            it("removes empty-string keys when skipValidation is true and emptyStringAsUndefined is true", (): void => {
+                const env = entry.createEnv({
+                    target,
+                    runtimeEnv: {
+                        _TEST_VERSION: "",
+                    },
+                    skipValidation: true,
+                    emptyStringAsUndefined: true,
+                    define: {
+                        _TEST_VERSION: str(),
+                    },
+                });
+
+                expect(env._TEST_VERSION).toBeUndefined();
+                expect("_TEST_VERSION" in env).toBe(false);
+            });
+
+            it("keeps empty-string keys when skipValidation is true and emptyStringAsUndefined is false", (): void => {
+                const env = entry.createEnv({
+                    target,
+                    runtimeEnv: {
+                        _TEST_VERSION: "",
+                    },
+                    skipValidation: true,
+                    emptyStringAsUndefined: false,
+                    define: {
+                        _TEST_VERSION: str(),
+                    },
+                });
+
+                expect(env._TEST_VERSION).toBe("");
+                expect("_TEST_VERSION" in env).toBe(true);
+            });
+
             it("skipValidation returns the raw runtimeEnv without validation", (): void => {
                 const env = entry.createEnv({
                     target,
@@ -262,6 +296,32 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                         }
                     )._TEST_VERSION = "hacked";
                 }).toThrow();
+            });
+
+            it("rejects delete and defineProperty on the read-only env", (): void => {
+                const env = entry.createEnv({
+                    target,
+                    runtimeEnv: {
+                        _TEST_VERSION: "1.0.0",
+                    },
+                    define: {
+                        _TEST_VERSION: str(),
+                    },
+                });
+
+                expect((): void => {
+                    delete (env as Record<string, unknown>)._TEST_VERSION;
+                }).toThrow(
+                    "Cannot delete property of read-only environment object",
+                );
+
+                expect((): void => {
+                    Object.defineProperty(env, "_TEST_VERSION", {
+                        value: "x",
+                    });
+                }).toThrow(
+                    "Cannot define property on read-only environment object",
+                );
             });
 
             it("does not leak __esModule or $$typeof through the proxy", (): void => {
