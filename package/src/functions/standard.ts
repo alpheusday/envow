@@ -5,10 +5,12 @@ import type {
 
 function ensureSynchronous<T>(
     value: T | Promise<T>,
-    message: string,
+    key: string,
 ): asserts value is T {
     if (value instanceof Promise) {
-        throw new TypeError(message);
+        throw new TypeError(
+            `Validation must be synchronous, but ${key} returned a Promise.`,
+        );
     }
 }
 
@@ -18,25 +20,28 @@ function ensureSynchronous<T>(
 const parseWithDictionary = <Dict extends StandardSchemaDictionary>(
     dictionary: Dict,
     value: Record<string, unknown>,
+    emptyStringAsUndefined: boolean,
 ): StandardSchemaV1.Result<StandardSchemaDictionary.InferOutput<Dict>> => {
     const result: Record<string, unknown> = {};
 
-    const issues: StandardSchemaV1.Issue[] = [];
+    let issues: StandardSchemaV1.Issue[] | undefined;
 
     for (const key in dictionary) {
         const schema = dictionary[key];
 
         if (typeof schema === "undefined") continue;
 
-        const propResult = schema["~standard"].validate(value[key]);
+        const raw: unknown = value[key];
+        const input: unknown =
+            emptyStringAsUndefined && raw === "" ? void 0 : raw;
 
-        ensureSynchronous(
-            propResult,
-            `Validation must be synchronous, but ${key} returned a Promise.`,
-        );
+        const propResult = schema["~standard"].validate(input);
+
+        ensureSynchronous(propResult, key);
 
         if (propResult.issues) {
             for (const issue of propResult.issues) {
+                issues ??= [];
                 issues.push({
                     message: issue.message,
                     path: [key, ...(issue.path ?? [])],
@@ -49,7 +54,7 @@ const parseWithDictionary = <Dict extends StandardSchemaDictionary>(
         result[key] = propResult.value;
     }
 
-    if (issues.length > 0) {
+    if (issues) {
         return {
             issues,
         };
