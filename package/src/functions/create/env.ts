@@ -83,7 +83,7 @@ const onValidationErrorDefault = (
 type ToReadOnlyProxyOptions<T extends Record<string, unknown>> = {
     value: T;
     onInvalidAccess: (ctx: OnInvalidAccessContext) => never;
-    accessPolicy: (prop: string) => boolean;
+    isAllowed: boolean;
     target: OnInvalidAccessContextTarget;
 };
 
@@ -93,7 +93,7 @@ type ToReadOnlyProxyOptions<T extends Record<string, unknown>> = {
 const toReadOnlyProxy = <T extends Record<string, unknown>>({
     value,
     onInvalidAccess,
-    accessPolicy,
+    isAllowed,
     target,
 }: ToReadOnlyProxyOptions<T>): Readonly<T> => {
     return new Proxy(value, {
@@ -102,14 +102,14 @@ const toReadOnlyProxy = <T extends Record<string, unknown>>({
 
             if (prop === "__esModule" || prop === "$$typeof") return void 0;
 
-            if (!accessPolicy(prop)) {
+            if (!isAllowed) {
                 return onInvalidAccess({
                     target,
                     variable: prop,
                 });
             }
 
-            return Reflect.get(targetObj, prop);
+            return targetObj[prop];
         },
         set() {
             throw new Error(
@@ -165,7 +165,7 @@ const createEnv = <
         return toReadOnlyProxy({
             value: normalized,
             onInvalidAccess,
-            accessPolicy: (): boolean => true,
+            isAllowed: true,
             target: accessTarget,
         }) as EnvOutput<Define, Ext>;
     }
@@ -207,13 +207,10 @@ const createEnv = <
         resolveCondition(conditions[c]),
     );
 
-    const accessPolicy: (prop: string) => boolean = (): boolean =>
-        isAllowedTarget;
-
     return toReadOnlyProxy({
         value: parsed.value,
         onInvalidAccess,
-        accessPolicy,
+        isAllowed: isAllowedTarget,
         target: accessTarget,
     }) as EnvOutput<Define, Ext>;
 };

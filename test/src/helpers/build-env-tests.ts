@@ -339,6 +339,23 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
                 expect("$$typeof" in env).toBe(false);
             });
 
+            it("hides __esModule and $$typeof even when defined", (): void => {
+                const env = entry.createEnv({
+                    target,
+                    runtimeEnv: {
+                        __esModule: "yes",
+                        $$typeof: "yes",
+                    },
+                    define: {
+                        __esModule: str(),
+                        $$typeof: str(),
+                    },
+                });
+
+                expect(env.__esModule).toBeUndefined();
+                expect(env.$$typeof).toBeUndefined();
+            });
+
             it("throws on access when all allowed conditions for the target are false (function)", (): void => {
                 const env = entry.createEnv({
                     target,
