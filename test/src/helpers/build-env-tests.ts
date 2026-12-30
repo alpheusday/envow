@@ -311,17 +311,13 @@ function buildEnvTests(opts: BuildEnvTestsOptions): void {
 
                 expect((): void => {
                     delete (env as Record<string, unknown>)._TEST_VERSION;
-                }).toThrow(
-                    "Cannot delete property of read-only environment object",
-                );
+                }).toThrow(TypeError);
 
                 expect((): void => {
                     Object.defineProperty(env, "_TEST_VERSION", {
                         value: "x",
                     });
-                }).toThrow(
-                    "Cannot define property on read-only environment object",
-                );
+                }).toThrow(TypeError);
             });
 
             it("does not leak __esModule or $$typeof through the proxy", (): void => {

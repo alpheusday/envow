@@ -37,6 +37,13 @@ const normalizeRuntimeEnv = (
 };
 
 /**
+ * Return `true` when the record has `__esModule` or `$$typeof`.
+ */
+const hasSpecialKeys = (record: Record<string, unknown>): boolean => {
+    return "__esModule" in record || "$$typeof" in record;
+};
+
+/**
  * Resolve a condition value, calling it if it is a function.
  */
 const resolveCondition = (value: boolean | (() => boolean)): boolean => {
@@ -162,6 +169,10 @@ const createEnv = <
             emptyStringAsUndefined,
         );
 
+        if (emptyStringAsUndefined && !hasSpecialKeys(normalized)) {
+            return Object.freeze(normalized) as EnvOutput<Define, Ext>;
+        }
+
         return toReadOnlyProxy({
             value: normalized,
             onInvalidAccess,
@@ -206,6 +217,10 @@ const createEnv = <
     const isAllowedTarget: boolean = allowed.some((c: Target) =>
         resolveCondition(conditions[c]),
     );
+
+    if (isAllowedTarget && !hasSpecialKeys(define)) {
+        return Object.freeze(parsed.value) as EnvOutput<Define, Ext>;
+    }
 
     return toReadOnlyProxy({
         value: parsed.value,
