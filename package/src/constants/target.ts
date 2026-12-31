@@ -6,8 +6,8 @@ import type { Target } from "#/@types/options";
  * A target is allowed when at least one of its allowed conditions evaluates to
  * true.
  *
- * - `server` is runtime-agnostic: it is satisfied on either a server or a client
- *   runtime.
+ * - `server` is runtime-agnostic: it is satisfied on either a server or a
+ *   client runtime.
  * - `client` is client-only: it is satisfied only on a client runtime.
  */
 const TARGET_MAP: Readonly<Record<Target, readonly Target[]>> = {
