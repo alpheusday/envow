@@ -8,7 +8,7 @@
     "dependencies": {
         "@srvkit/vite": "~0.3.0",
         "envow": "workspace:*",
-        "hono": "^5.0.6",
+        "hono": "^5.0.7",
         "zod": "catalog:dev"
     },
     "devDependencies": {
